@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="-3 0 166 39">
+  <defs>
+    <g id="petal">
+      <path d="M-4 0Q-14 -6 -18 1Q-10 5 -4 0M4 0Q14 -6 18 1Q10 5 4 0" fill="#d5dcf0" stroke="#727da6" stroke-width=".6"/>
+      <path d="M0 -1C-13 -11 -1 -15 0 -11C3 -15 10 -9 2 -1C15 -7 12 6 4 3C6 11 -7 10 -4 3C-13 6 -14 -6 0 -1Z" fill="#fffefd" stroke="#65719a"/>
+      <path d="M-3 3Q0 6 4 3Q0 12 -3 3" fill="#bdb5d3"/>
+      <path d="M-2 -10L0 -7L2 -10" fill="none" stroke="#9ca4c3" stroke-width=".8"/>
+    </g>
+  </defs>
+  <path d="M3 31Q80 -6 157 31" stroke="#8096cc" fill="none" stroke-width="2.7"/>
+  <use xlink:href="#petal" transform="translate(16 26) rotate(-24)"/>
+  <use xlink:href="#petal" transform="translate(48 17) rotate(-12)"/>
+  <use xlink:href="#petal" transform="translate(80 14)"/>
+  <use xlink:href="#petal" transform="translate(112 17) rotate(12)"/>
+  <use xlink:href="#petal" transform="translate(144 26) rotate(24)"/>
+</svg>

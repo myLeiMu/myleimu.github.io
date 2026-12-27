@@ -1,0 +1,92 @@
+/* 仅在有鼠标或触控板时启用。换图只需改本文件中的 .cur 路径。 */
+@media (any-pointer: fine) {
+  html {
+    --rem-cursor: url('./mouse/正常选择.cur'), default;
+    --rem-hand: url('./mouse/手写.cur'), text;
+    --rem-button: url('./mouse/精确选择.cur'), pointer;
+  }
+
+  /* 统一覆盖主题和插件的 cursor。子元素继承最近的操作，移到文字、SVG
+     或伪元素上时仍用同一支指针。下方用 :where 让后面的特殊状态优先。 */
+  html, body, body *, body ::before, body ::after {
+    cursor: var(--rem-cursor) !important;
+  }
+
+  dialog::backdrop {
+    cursor: url('./mouse/正常选择.cur'), default;
+  }
+
+  :where(img:not(a *, button *, label *, summary *, [role="button"] *,
+                 [data-fancybox] *, .fancybox__content *, .tk-avatar *)) {
+    --rem-cursor: url('./mouse/候选.cur'), default;
+  }
+
+  :where(a[href], [role="link"], [onclick], .tk-nick-link, .tk-avatar, .tk-expand) {
+    --rem-cursor: url('./mouse/链接选择.cur'), pointer;
+  }
+
+  :where(button, summary, select, label[for], [role="button"], [role="tab"],
+         [role="menuitem"], [role="switch"], [role="checkbox"],
+         input:is([type="button"], [type="submit"], [type="reset"], [type="checkbox"],
+                  [type="radio"], [type="file"], [type="range"], [type="color"]),
+         .diary-month, .search-close-button, .code-expand-btn,
+         #switch-btn, .tk-action-icon, .tk-submit-action-icon, .tk-owo-emotion) {
+    --rem-cursor: var(--rem-button);
+  }
+
+  :where(#nav .site-page, .edition-primary a, #edition-sections nav a) {
+    --rem-cursor: url('./mouse/帮助选择.cur'), pointer;
+  }
+
+  :where(#pagination .page-number) {
+    --rem-cursor: url('./mouse/个人选择.cur'), pointer;
+  }
+
+  :where(i:not(a *, button *, label *, summary *, [role="button"] *), #toggle-menu, #waifu-tool span) {
+    --rem-cursor: url('./mouse/位置选择.cur'), pointer;
+  }
+
+  :where([data-fancybox], .gallery-photo-link, .tk-content img:not(.tk-owo-emotion)) {
+    --rem-cursor: url('./mouse/候选.cur'), zoom-in;
+  }
+
+  input::file-selector-button {
+    cursor: var(--rem-cursor) !important;
+  }
+
+  input::-webkit-search-cancel-button {
+    cursor: var(--rem-button) !important;
+  }
+
+  :where(.archive-find, .favorites-search, textarea, [role="textbox"],
+         [contenteditable]:not([contenteditable="false"]),
+         input:not([type]), input:is([type="text"], [type="search"], [type="email"],
+         [type="password"], [type="url"], [type="tel"], [type="number"])) {
+    --rem-cursor: var(--rem-hand);
+  }
+
+  /* 这几张原图为 128px。按 4 倍密度显示为 32px，热点坐标也等比例缩小。
+     浏览器不支持时继续用原有的小尺寸指针。 */
+  @supports (cursor: image-set(url('./mouse/文本选择.cur') 4x) 4 15, text) {
+    :where(pre, code):not(:where(a *, button *, [role="button"] *)) {
+      --rem-cursor: image-set(url('./mouse/文本选择.cur') 4x) 4 15, text;
+    }
+
+    :where([draggable="true"], .fancybox__slide.can-pan .fancybox__content,
+           .fancybox__carousel.is-dragging, .fancybox__carousel.is-dragging *) {
+      --rem-cursor: image-set(url('./mouse/移动.cur') 4x) 6 6, move;
+    }
+
+    :where(:disabled, [aria-disabled="true"], .el-button.is-disabled) {
+      --rem-cursor: image-set(url('./mouse/不可用.cur') 4x) 0 0, not-allowed;
+    }
+
+    :where([aria-busy="true"], .blog-mascot-launch:disabled, .el-button.is-loading) {
+      --rem-cursor: image-set(url('./mouse/后台运行.cur') 4x) 4 4, progress;
+    }
+
+    :where(.shuoshuo-comment-toggle:disabled) {
+      --rem-cursor: image-set(url('./mouse/忙.cur') 4x) 0 0, wait;
+    }
+  }
+}
